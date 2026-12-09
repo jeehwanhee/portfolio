@@ -1,0 +1,92 @@
+import { ProjectCard } from "@/components/ProjectCard";
+import { ExternalLink, Section, Tag } from "@/components/ui";
+import { contactLinks, profile, skills } from "@/data/profile";
+import { projects } from "@/data/projects";
+
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <Section id="projects" eyebrow="Projects" title="만든 것들">
+        <div className="grid gap-6 md:grid-cols-2">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} />
+          ))}
+        </div>
+      </Section>
+      <div className="bg-panel">
+        <Section id="skills" eyebrow="Skills" title="기술 스택">
+          <SkillTable />
+        </Section>
+      </div>
+      <Section id="contact" eyebrow="Contact" title="연락하기">
+        <Contact />
+      </Section>
+    </>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="mx-auto max-w-5xl px-6 pt-24 pb-16 sm:pt-32">
+      <p className="font-mono text-sm text-accent">{profile.role}</p>
+      <h1 className="mt-4 text-4xl leading-tight font-bold tracking-tight whitespace-pre-line sm:text-5xl sm:leading-tight">
+        {profile.headline}
+      </h1>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-sub">{profile.intro}</p>
+      <ul className="mt-8 flex flex-wrap gap-2">
+        {profile.highlights.map((item) => (
+          <li key={item} className="rounded-full border border-line px-3 py-1 text-sm text-sub">
+            {item}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-10 flex flex-wrap gap-3">
+        <a
+          href="#projects"
+          className="rounded-lg bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-ink/85"
+        >
+          프로젝트 보기
+        </a>
+        <ExternalLink href={contactLinks[0].href}>GitHub</ExternalLink>
+      </div>
+    </section>
+  );
+}
+
+function SkillTable() {
+  return (
+    <div className="divide-y divide-line rounded-2xl border border-line bg-white">
+      {skills.map((group) => (
+        <div key={group.category} className="flex flex-col gap-3 p-6 sm:flex-row sm:items-center">
+          <span className="w-36 shrink-0 text-sm font-semibold">{group.category}</span>
+          <div className="flex flex-wrap gap-1.5">
+            {group.items.map((item) => (
+              <Tag key={item}>{item}</Tag>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Contact() {
+  return (
+    <div>
+      <a
+        href={`mailto:${profile.email}`}
+        className="text-2xl font-semibold tracking-tight underline decoration-line underline-offset-8 transition-colors hover:decoration-ink sm:text-3xl"
+      >
+        {profile.email}
+      </a>
+      <div className="mt-8 flex flex-wrap gap-3">
+        {contactLinks.map((link) => (
+          <ExternalLink key={link.href} href={link.href}>
+            {link.label}
+          </ExternalLink>
+        ))}
+      </div>
+    </div>
+  );
+}
