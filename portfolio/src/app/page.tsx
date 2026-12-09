@@ -37,10 +37,14 @@ function Hero() {
         {profile.headline}
       </h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-sub">{profile.intro}</p>
-      <ul className="mt-8 flex flex-wrap gap-2">
-        {profile.highlights.map((item) => (
-          <li key={item} className="rounded-full border border-line px-3 py-1 text-sm text-sub">
-            {item}
+      <ul className="mt-8 space-y-2.5 border-l-2 border-line pl-5">
+        {profile.career.map((item) => (
+          <li key={item.title} className="grid gap-x-5 sm:grid-cols-[7.5rem_1fr]">
+            <span className="font-mono text-sm leading-6 text-faint">{item.period}</span>
+            <span className="leading-6">
+              <span className="font-semibold">{item.title}</span>
+              {item.description && <span className="text-sub"> | {item.description}</span>}
+            </span>
           </li>
         ))}
       </ul>

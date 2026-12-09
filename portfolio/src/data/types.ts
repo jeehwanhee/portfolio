@@ -3,6 +3,12 @@ export type LinkItem = {
   href: string;
 };
 
+export type CareerItem = {
+  period: string;
+  title: string;
+  description?: string;
+};
+
 /** 문제 → 접근 → 결과 한 묶음. 빈 문자열이면 화면에 "작성 예정"으로 표시됩니다. */
 export type ProblemSolving = {
   title: string;

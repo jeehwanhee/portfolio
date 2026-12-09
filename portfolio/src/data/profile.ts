@@ -1,4 +1,4 @@
-import type { LinkItem, StackGroup } from "./types";
+import type { CareerItem, LinkItem, StackGroup } from "./types";
 
 export const profile = {
   name: "지환희",
@@ -9,11 +9,20 @@ export const profile = {
   // TODO: 2~3문장 자기소개로 바꿔주세요.
   intro:
     "기획부터 배포, 운영까지 직접 해보며 서비스를 만들어 왔습니다. 서버와 인프라를 설계하고 안정적으로 운영하는 일에 가장 큰 재미를 느낍니다.",
-  highlights: [
-    "건국대학교 컴퓨터공학부",
-    "GDG AFKathon 1위 (1/42)",
-    "청포도스튜디오 운영 · Play Store 앱 출시",
-  ],
+  /** 소개 아래 경력 줄. period 를 비우면 기간 칸이 빈 채로 정렬됩니다. */
+  career: [
+    { period: "", title: "건국대학교 컴퓨터공학부 재학중" },
+    {
+      period: "2026.03 ~ 07",
+      title: "(주) 비틀웍스 인턴",
+      description: "웹/앱 서비스 유지보수, 서버 운영",
+    },
+    {
+      period: "2026.09 ~",
+      title: "GDGoC Konkuk Core member",
+      description: "구글 지원 대학생 개발자 커뮤니티 운영진",
+    },
+  ] satisfies CareerItem[],
   email: "jeehwanhee@gmail.com",
 };
 
