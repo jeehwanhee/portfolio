@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
+import { ScrollLink } from "./ScrollLink";
 
 const NAV_ITEMS = [
-  { label: "Projects", href: "/#projects" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Projects", targetId: "projects" },
+  { label: "Skills", targetId: "skills" },
+  { label: "Contact", targetId: "contact" },
 ];
 
 export function Header() {
@@ -16,9 +17,13 @@ export function Header() {
         </Link>
         <nav className="flex gap-6 text-sm text-sub">
           {NAV_ITEMS.map((item) => (
-            <Link key={item.href} href={item.href} className="transition-colors hover:text-ink">
+            <ScrollLink
+              key={item.targetId}
+              targetId={item.targetId}
+              className="transition-colors hover:text-ink"
+            >
               {item.label}
-            </Link>
+            </ScrollLink>
           ))}
         </nav>
       </div>

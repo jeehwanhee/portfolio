@@ -1,4 +1,6 @@
+import { HashCleaner } from "@/components/HashCleaner";
 import { ProjectCard } from "@/components/ProjectCard";
+import { ScrollLink } from "@/components/ScrollLink";
 import { ExternalLink, Section, Tag } from "@/components/ui";
 import { contactLinks, profile, skills } from "@/data/profile";
 import { projects } from "@/data/projects";
@@ -6,6 +8,7 @@ import { projects } from "@/data/projects";
 export default function Home() {
   return (
     <>
+      <HashCleaner />
       <Hero />
       <Section id="projects" eyebrow="Projects" title="만든 것들">
         <div className="grid gap-6 md:grid-cols-2">
@@ -42,12 +45,12 @@ function Hero() {
         ))}
       </ul>
       <div className="mt-10 flex flex-wrap gap-3">
-        <a
-          href="#projects"
+        <ScrollLink
+          targetId="projects"
           className="rounded-lg bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-ink/85"
         >
           프로젝트 보기
-        </a>
+        </ScrollLink>
         <ExternalLink href={contactLinks[0].href}>GitHub</ExternalLink>
       </div>
     </section>

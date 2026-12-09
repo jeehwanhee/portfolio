@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { ProblemSolvingCard } from "@/components/ProblemSolvingCard";
+import { ScrollLink } from "@/components/ScrollLink";
 import { ExternalLink, Placeholder, Tag } from "@/components/ui";
 import { getProject, projects } from "@/data/projects";
 import type { Project } from "@/data/types";
@@ -26,9 +26,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <article className="mx-auto max-w-3xl px-6 pt-12 pb-24">
-      <Link href="/#projects" className="text-sm text-sub transition-colors hover:text-ink">
+      <ScrollLink targetId="projects" className="text-sm text-sub transition-colors hover:text-ink">
         ← 프로젝트 목록
-      </Link>
+      </ScrollLink>
 
       <ProjectHeader project={project} />
 
