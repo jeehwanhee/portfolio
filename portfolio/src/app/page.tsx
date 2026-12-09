@@ -1,8 +1,10 @@
+import { ExperienceCard } from "@/components/ExperienceCard";
 import { HashCleaner } from "@/components/HashCleaner";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ScrollLink } from "@/components/ScrollLink";
 import { ExternalLink, Section, Tag } from "@/components/ui";
 import { contactLinks, profile, skills } from "@/data/profile";
+import { experiences } from "@/data/experiences";
 import { projects } from "@/data/projects";
 
 export default function Home() {
@@ -14,6 +16,13 @@ export default function Home() {
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
             <ProjectCard key={project.slug} project={project} index={index} />
+          ))}
+        </div>
+      </Section>
+      <Section id="experience" eyebrow="Experience" title="일한 경험">
+        <div className="space-y-6">
+          {experiences.map((experience) => (
+            <ExperienceCard key={experience.slug} experience={experience} />
           ))}
         </div>
       </Section>

@@ -4,6 +4,7 @@ import { ScrollLink } from "./ScrollLink";
 
 const NAV_ITEMS = [
   { label: "Projects", targetId: "projects" },
+  { label: "Experience", targetId: "experience" },
   { label: "Skills", targetId: "skills" },
   { label: "Contact", targetId: "contact" },
 ];
@@ -15,7 +16,7 @@ export function Header() {
         <Link href="/" className="font-semibold tracking-tight">
           {profile.name}
         </Link>
-        <nav className="flex gap-6 text-sm text-sub">
+        <nav className="flex gap-4 text-sm text-sub sm:gap-6">
           {NAV_ITEMS.map((item) => (
             <ScrollLink
               key={item.targetId}

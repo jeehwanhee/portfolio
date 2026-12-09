@@ -45,3 +45,21 @@ export type Project = {
   problemSolving: ProblemSolving[];
   retrospective: string[];
 };
+
+export type Experience = {
+  slug: string;
+  company: string;
+  role: string;
+  period: string;
+  /** 카드와 상세 상단에 들어가는 한 줄 소개 */
+  summary: string;
+  /** 카드에 보일 대표 기술 (비워두면 카드에 표시 안 함) */
+  keyStack: string[];
+  links: LinkItem[];
+  overview: string;
+  /** 주요 업무. 가능하면 숫자(규모, 개선 폭)를 넣으면 좋습니다. */
+  tasks: string[];
+  stack: StackGroup[];
+  problemSolving: ProblemSolving[];
+  retrospective: string[];
+};
