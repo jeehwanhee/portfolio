@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CoverImage } from "@/components/CoverImage";
 import { Block, DetailHeader, StackList } from "@/components/detail";
 import { Markdown } from "@/components/Markdown";
 import { ScrollLink } from "@/components/ScrollLink";
@@ -26,6 +27,16 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <ScrollLink targetId="projects" className="text-sm text-sub transition-colors hover:text-ink">
         ← 프로젝트 목록
       </ScrollLink>
+
+      {project.cover && (
+        <CoverImage
+          src={project.cover}
+          alt={`${project.name} 대표 이미지`}
+          sizes="(min-width: 768px) 720px, 100vw"
+          isPriority
+          className="mt-8 rounded-2xl"
+        />
+      )}
 
       <DetailHeader
         badge={project.badge}

@@ -26,6 +26,8 @@ export type Project = {
   roles: string[];
   keyStack: string[];
   badge?: string;
+  /** public/ 기준 이미지 경로 (예: /images/ptpt/cover.png). 카드와 상세 상단에 표시 */
+  cover?: string;
   links: LinkItem[];
   stack: StackGroup[];
   /** frontmatter 아래의 마크다운 본문 */
@@ -44,4 +46,17 @@ export type Experience = {
   links: LinkItem[];
   stack: StackGroup[];
   body: string;
+};
+
+/** content/profile.md */
+export type Profile = {
+  name: string;
+  nameEn: string;
+  role: string;
+  email: string;
+  headline: string;
+  intro: string;
+  career: CareerItem[];
+  links: LinkItem[];
+  skills: StackGroup[];
 };

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import yaml from "js-yaml";
-import type { Experience, LinkItem, Project, StackGroup } from "@/data/types";
+import type { CareerItem, Experience, LinkItem, Profile, Project, StackGroup } from "@/data/types";
 
 /**
  * content/ 폴더의 마크다운 파일을 읽어 프로젝트 · 경험 데이터로 바꿉니다.
@@ -71,6 +71,28 @@ class FieldReader {
     });
   }
 
+  /** public/ 폴더의 이미지 경로만 받습니다. (/images/... 형태) */
+  optionalImage(key: string): string | undefined {
+    const value = this.optionalString(key);
+    if (value !== undefined && !value.startsWith("/")) this.fail(key, "/images/파일명.png 처럼 / 로 시작하는 경로");
+    return value;
+  }
+
+  career(key: string): CareerItem[] {
+    const value = this.data[key];
+    if (value === undefined || value === null) return [];
+    if (!Array.isArray(value)) this.fail(key, "{ period, title, description } 목록");
+    return value.map((item) => {
+      const row = item as Partial<CareerItem>;
+      if (typeof row.title !== "string" || row.title.trim() === "") this.fail(key, "title 이 있는 목록");
+      return {
+        period: typeof row.period === "string" ? row.period : "",
+        title: row.title,
+        description: typeof row.description === "string" && row.description !== "" ? row.description : undefined,
+      };
+    });
+  }
+
   /** stack:\n  Backend: [Spring]\n  Infra: [AWS] → StackGroup[] */
   stack(key: string): StackGroup[] {
     const value = this.data[key];
@@ -113,6 +135,7 @@ export function getProjects(): Project[] {
     roles: read.stringList("roles"),
     keyStack: read.stringList("keyStack"),
     badge: read.optionalString("badge"),
+    cover: read.optionalImage("cover"),
     links: read.links("links"),
     stack: read.stack("stack"),
     body,
@@ -140,4 +163,21 @@ export function getExperiences(): Experience[] {
 
 export function getExperience(slug: string): Experience | undefined {
   return getExperiences().find((experience) => experience.slug === slug);
+}
+
+export function getProfile(): Profile {
+  const file = "content/profile.md";
+  const { data } = matter(fs.readFileSync(path.join(CONTENT_DIR, "profile.md"), "utf8"), MATTER_OPTIONS);
+  const read = new FieldReader(data, file);
+  return {
+    name: read.string("name"),
+    nameEn: read.string("nameEn"),
+    role: read.string("role"),
+    email: read.string("email"),
+    headline: read.string("headline").trim(),
+    intro: read.string("intro").trim(),
+    career: read.career("career"),
+    links: read.links("links"),
+    skills: read.stack("skills"),
+  };
 }

@@ -3,17 +3,18 @@ import { HashCleaner } from "@/components/HashCleaner";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ScrollLink } from "@/components/ScrollLink";
 import { ExternalLink, Section, Tag } from "@/components/ui";
-import { contactLinks, profile, skills } from "@/data/profile";
-import { getExperiences, getProjects } from "@/lib/content";
+import type { Profile } from "@/data/types";
+import { getExperiences, getProfile, getProjects } from "@/lib/content";
 
 export default function Home() {
+  const profile = getProfile();
   const projects = getProjects();
   const experiences = getExperiences();
 
   return (
     <>
       <HashCleaner />
-      <Hero />
+      <Hero profile={profile} />
       <Section id="projects" eyebrow="Projects" title="만든 것들">
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
@@ -21,7 +22,7 @@ export default function Home() {
           ))}
         </div>
       </Section>
-      <Section id="experience" eyebrow="Experience" title="일한 경험">
+      <Section id="experience" eyebrow="Experience" title="경험">
         <div className="space-y-6">
           {experiences.map((experience) => (
             <ExperienceCard key={experience.slug} experience={experience} />
@@ -30,17 +31,17 @@ export default function Home() {
       </Section>
       <div className="bg-panel">
         <Section id="skills" eyebrow="Skills" title="기술 스택">
-          <SkillTable />
+          <SkillTable skills={profile.skills} />
         </Section>
       </div>
       <Section id="contact" eyebrow="Contact" title="연락하기">
-        <Contact />
+        <Contact profile={profile} />
       </Section>
     </>
   );
 }
 
-function Hero() {
+function Hero({ profile }: { profile: Profile }) {
   return (
     <section className="mx-auto max-w-5xl px-6 pt-24 pb-16 sm:pt-32">
       <p className="font-mono text-sm text-accent">{profile.role}</p>
@@ -66,13 +67,15 @@ function Hero() {
         >
           프로젝트 보기
         </ScrollLink>
-        <ExternalLink href={contactLinks[0].href}>GitHub</ExternalLink>
+        {profile.links[0] && (
+          <ExternalLink href={profile.links[0].href}>{profile.links[0].label}</ExternalLink>
+        )}
       </div>
     </section>
   );
 }
 
-function SkillTable() {
+function SkillTable({ skills }: { skills: Profile["skills"] }) {
   return (
     <div className="divide-y divide-line rounded-2xl border border-line bg-white">
       {skills.map((group) => (
@@ -89,7 +92,7 @@ function SkillTable() {
   );
 }
 
-function Contact() {
+function Contact({ profile }: { profile: Profile }) {
   return (
     <div>
       <a
@@ -99,7 +102,7 @@ function Contact() {
         {profile.email}
       </a>
       <div className="mt-8 flex flex-wrap gap-3">
-        {contactLinks.map((link) => (
+        {profile.links.map((link) => (
           <ExternalLink key={link.href} href={link.href}>
             {link.label}
           </ExternalLink>

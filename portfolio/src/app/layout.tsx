@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { profile } from "@/data/profile";
+import { getProfile } from "@/lib/content";
 import "./globals.css";
 
 const SITE_URL = "https://jeehwanhee.com";
+const profile = getProfile();
 const TITLE = `${profile.name} | ${profile.role}`;
 
 export const metadata: Metadata = {

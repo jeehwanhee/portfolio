@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { profile } from "@/data/profile";
+import { getProfile } from "@/lib/content";
 import { ScrollLink } from "./ScrollLink";
 
 const NAV_ITEMS = [
@@ -10,6 +10,7 @@ const NAV_ITEMS = [
 ];
 
 export function Header() {
+  const profile = getProfile();
   return (
     <header className="sticky top-0 z-10 border-b border-line/70 bg-white/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">

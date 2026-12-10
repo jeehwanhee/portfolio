@@ -7,7 +7,7 @@ context: GDG Campus Korea AFKathon
 team: 4인
 roles: [AI 에이전트 협업 설계, 테스트 자동화, 배포]
 keyStack: [Next.js, Gemini, Cloud Run, Playwright]
-badge: 42팀 중 1위
+badge: 해커톤 42팀 중 1위
 links:
   - { label: Live Demo, href: "https://devfest-2026-afkathon.vercel.app/" }
   - { label: GitHub, href: "https://github.com/jeehwanhee/Devfest_2026_afkathon" }

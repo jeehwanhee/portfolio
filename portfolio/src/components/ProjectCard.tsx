@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/data/types";
+import { CoverImage } from "./CoverImage";
 import { Tag } from "./ui";
 
 interface ProjectCardProps {
@@ -15,6 +16,14 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       href={`/projects/${project.slug}`}
       className="group flex flex-col rounded-2xl border border-line p-7 transition hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
     >
+      {project.cover && (
+        <CoverImage
+          src={project.cover}
+          alt={`${project.name} 대표 이미지`}
+          sizes="(min-width: 768px) 450px, 100vw"
+          className="mb-6 transition group-hover:border-ink/20"
+        />
+      )}
       <div className="flex items-center justify-between text-sm">
         <span className="font-mono text-faint">{number}</span>
         {project.badge && (

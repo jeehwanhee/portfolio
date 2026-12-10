@@ -11,6 +11,7 @@ team: 2인
 roles: [백엔드, 인프라]
 keyStack: [Spring, MySQL]      # 카드에 보일 대표 기술
 badge: 수상 등 강조 문구          # 없으면 줄째로 지우기
+cover: /images/my-project/cover.png   # 카드 · 상세 상단 대표 이미지 (16:9 권장, 없으면 줄째로 지우기)
 links:
   - { label: GitHub, href: "https://github.com/..." }
 stack:                         # 상세 페이지의 기술 스택 표
