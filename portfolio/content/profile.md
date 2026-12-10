@@ -16,6 +16,7 @@ intro: 앱을 출시하고 서버를 운영하며, 사용자에게 실제로 닿
 # 소개 아래 경력 줄. period 를 비우면 기간 칸이 빈 채로 정렬됩니다.
 career:
   - { period: 2023.03 ~, title: 건국대학교 컴퓨터공학부 재학중 }
+  - { period: 2025.12 ~, title: 청포도스튜디오, description: 앱 개발 개인사업자 }
   - { period: 2026.03 ~ 07, title: (주) 비틀웍스 인턴, description: "웹/앱 서비스 유지보수, 서버 운영" }
   - { period: 2026.09 ~, title: GDGoC Konkuk Core member, description: 구글 지원 대학생 개발자 커뮤니티 운영진 }
 
