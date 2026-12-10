@@ -4,10 +4,12 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { ScrollLink } from "@/components/ScrollLink";
 import { ExternalLink, Section, Tag } from "@/components/ui";
 import { contactLinks, profile, skills } from "@/data/profile";
-import { experiences } from "@/data/experiences";
-import { projects } from "@/data/projects";
+import { getExperiences, getProjects } from "@/lib/content";
 
 export default function Home() {
+  const projects = getProjects();
+  const experiences = getExperiences();
+
   return (
     <>
       <HashCleaner />

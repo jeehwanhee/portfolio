@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  Block,
-  BulletList,
-  DetailHeader,
-  ProblemSolvingList,
-  Retrospective,
-  StackList,
-} from "@/components/detail";
+import { Block, DetailHeader, StackList } from "@/components/detail";
+import { Markdown } from "@/components/Markdown";
 import { ScrollLink } from "@/components/ScrollLink";
-import { Placeholder } from "@/components/ui";
-import { experiences, getExperience } from "@/data/experiences";
+import { getExperience, getExperiences } from "@/lib/content";
 
 export function generateStaticParams() {
-  return experiences.map((experience) => ({ slug: experience.slug }));
+  return getExperiences().map((experience) => ({ slug: experience.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/experience/[slug]">): Promise<Metadata> {
@@ -44,29 +37,15 @@ export default async function ExperiencePage({ params }: PageProps<"/experience/
         links={experience.links}
       />
 
-      <Block title="개요">
-        {experience.overview ? (
-          <p className="leading-relaxed text-sub">{experience.overview}</p>
-        ) : (
-          <Placeholder />
-        )}
-      </Block>
+      {experience.stack.length > 0 && (
+        <Block title="기술 스택">
+          <StackList stack={experience.stack} />
+        </Block>
+      )}
 
-      <Block title="주요 업무">
-        <BulletList items={experience.tasks} />
-      </Block>
-
-      <Block title="기술 스택">
-        <StackList stack={experience.stack} />
-      </Block>
-
-      <Block title="문제 해결">
-        <ProblemSolvingList items={experience.problemSolving} keyPrefix={experience.slug} />
-      </Block>
-
-      <Block title="회고">
-        <Retrospective lines={experience.retrospective} />
-      </Block>
+      <div className="mt-14">
+        <Markdown source={experience.body} />
+      </div>
     </article>
   );
 }

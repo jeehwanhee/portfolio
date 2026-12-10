@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import type { LinkItem, ProblemSolving, StackGroup } from "@/data/types";
-import { ProblemSolvingCard } from "./ProblemSolvingCard";
+import type { LinkItem, StackGroup } from "@/data/types";
 import { ExternalLink, Placeholder, Tag } from "./ui";
 
 /** 프로젝트 · 경험 상세 페이지가 함께 쓰는 블록들 */
@@ -55,17 +54,6 @@ export function DetailHeader({ badge, title, subtitle, meta, links }: DetailHead
   );
 }
 
-export function BulletList({ items }: { items: string[] }) {
-  if (items.length === 0) return <Placeholder />;
-  return (
-    <ul className="list-disc space-y-2 pl-5 text-sub marker:text-faint">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  );
-}
-
 export function StackList({ stack }: { stack: StackGroup[] }) {
   if (stack.length === 0) return <Placeholder />;
   return (
@@ -81,28 +69,5 @@ export function StackList({ stack }: { stack: StackGroup[] }) {
         </div>
       ))}
     </dl>
-  );
-}
-
-export function ProblemSolvingList({ items, keyPrefix }: { items: ProblemSolving[]; keyPrefix: string }) {
-  return (
-    <div className="space-y-5">
-      {items.map((item, index) => (
-        <ProblemSolvingCard key={`${keyPrefix}-${index}`} item={item} index={index} />
-      ))}
-    </div>
-  );
-}
-
-export function Retrospective({ lines }: { lines: string[] }) {
-  if (lines.length === 0) return <Placeholder />;
-  return (
-    <ul className="space-y-3">
-      {lines.map((line) => (
-        <li key={line} className="border-l-2 border-line pl-4 leading-relaxed text-sub">
-          {line}
-        </li>
-      ))}
-    </ul>
   );
 }
