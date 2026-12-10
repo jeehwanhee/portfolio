@@ -97,7 +97,7 @@ const components: Components = {
   img: ({ src, alt }) => (
     // 마크다운 이미지는 크기를 알 수 없어 next/image 대신 img 를 씁니다.
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={typeof src === "string" ? src : ""} alt={alt ?? ""} loading="lazy" className="my-6 w-full rounded-2xl border border-line" />
+    <img src={typeof src === "string" ? src : ""} alt={alt ?? ""} loading="lazy" className="mx-auto my-6 block h-auto max-w-full rounded-2xl border border-line" />
   ),
   table: ({ children }) => (
     <div className="my-6 overflow-x-auto rounded-xl border border-line">
