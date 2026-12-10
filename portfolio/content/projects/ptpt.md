@@ -9,14 +9,13 @@ roles: [백엔드, 인프라]
 keyStack: [Spring Boot, AWS EC2, SQS, S3, CloudFront]
 cover: /images/ptpt/cover.png
 links:
-  - { label: Live Demo, href: "https://presentation-coach-five-swart.vercel.app/" }
   - { label: GitHub, href: "https://github.com/jeehwanhee/presentation-coach" }
 stack:
   Backend: [Java 17, Spring Boot]
   Database: [MariaDB]
   Infra: [AWS EC2, S3, SQS, CloudFront, IAM]
   CI/CD: [GitHub Actions]
-  AI Worker: [Python, STT, LLM]
+  AI Worker: [Python, FastAPI, STT, LLM]
   Frontend: [React, TypeScript, Vercel]
 ---
 
@@ -76,4 +75,3 @@ stack:
 
 - 인프라를 직접 구상하고 관리하는 데 재미를 느꼈고, 더 다양한 기술과 서비스를 써보고 싶어졌습니다.
 - API 명세를 먼저 작성해 팀원과의 소통을 원활하게 만든 점이 좋았습니다.
-- 헤더가 없을 때 400이 아니라 500이 나가는 문제는 원인까지만 찾고 고치지 못했습니다. 예외 처리를 처음부터 빠짐없이 설계해야 한다는 점을 배웠습니다.
