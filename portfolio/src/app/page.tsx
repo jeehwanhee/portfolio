@@ -1,15 +1,16 @@
-import { ExperienceCard } from "@/components/ExperienceCard";
+import { EntryCard } from "@/components/EntryCard";
 import { HashCleaner } from "@/components/HashCleaner";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ScrollLink } from "@/components/ScrollLink";
 import { ExternalLink, Section, Tag } from "@/components/ui";
 import type { Profile } from "@/data/types";
-import { getExperiences, getProfile, getProjects } from "@/lib/content";
+import { getActivities, getExperiences, getProfile, getProjects } from "@/lib/content";
 
 export default function Home() {
   const profile = getProfile();
   const projects = getProjects();
   const experiences = getExperiences();
+  const activities = getActivities();
 
   return (
     <>
@@ -25,10 +26,35 @@ export default function Home() {
       <Section id="experience" eyebrow="Experience" title="경험">
         <div className="space-y-6">
           {experiences.map((experience) => (
-            <ExperienceCard key={experience.slug} experience={experience} />
+            <EntryCard
+              key={experience.slug}
+              href={`/experience/${experience.slug}`}
+              period={experience.period}
+              title={experience.company}
+              subtitle={experience.role}
+              summary={experience.summary}
+              keyStack={experience.keyStack}
+            />
           ))}
         </div>
       </Section>
+      {activities.length > 0 && (
+        <Section id="activities" eyebrow="Activities" title="활동">
+          <div className="space-y-6">
+            {activities.map((activity) => (
+              <EntryCard
+                key={activity.slug}
+                href={`/activities/${activity.slug}`}
+                period={activity.period}
+                title={activity.title}
+                subtitle={activity.org}
+                summary={activity.summary}
+                keyStack={activity.keyStack}
+              />
+            ))}
+          </div>
+        </Section>
+      )}
       <div className="bg-panel">
         <Section id="skills" eyebrow="Skills" title="기술 스택">
           <SkillTable skills={profile.skills} />

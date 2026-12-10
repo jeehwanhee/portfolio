@@ -5,7 +5,8 @@ import { ScrollLink } from "./ScrollLink";
 const NAV_ITEMS = [
   { label: "Projects", targetId: "projects" },
   { label: "Experience", targetId: "experience" },
-  { label: "Skills", targetId: "skills" },
+  { label: "Activities", targetId: "activities" },
+  { label: "Skills", targetId: "skills", isHiddenOnMobile: true },
   { label: "Contact", targetId: "contact" },
 ];
 
@@ -17,12 +18,12 @@ export function Header() {
         <Link href="/" className="font-semibold tracking-tight">
           {profile.name}
         </Link>
-        <nav className="flex gap-4 text-sm text-sub sm:gap-6">
+        <nav className="flex gap-3 text-xs text-sub sm:gap-6 sm:text-sm">
           {NAV_ITEMS.map((item) => (
             <ScrollLink
               key={item.targetId}
               targetId={item.targetId}
-              className="transition-colors hover:text-ink"
+              className={`transition-colors hover:text-ink ${item.isHiddenOnMobile ? "hidden sm:inline" : ""}`}
             >
               {item.label}
             </ScrollLink>

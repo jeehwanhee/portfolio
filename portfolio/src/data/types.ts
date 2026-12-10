@@ -48,6 +48,21 @@ export type Experience = {
   body: string;
 };
 
+/** content/activities/*.md 한 개 */
+export type Activity = {
+  slug: string;
+  order: number;
+  title: string;
+  org: string;
+  role: string;
+  period: string;
+  summary: string;
+  keyStack: string[];
+  links: LinkItem[];
+  stack: StackGroup[];
+  body: string;
+};
+
 /** content/profile.md */
 export type Profile = {
   name: string;

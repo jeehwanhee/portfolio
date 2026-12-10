@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import yaml from "js-yaml";
-import type { CareerItem, Experience, LinkItem, Profile, Project, StackGroup } from "@/data/types";
+import type { Activity, CareerItem, Experience, LinkItem, Profile, Project, StackGroup } from "@/data/types";
 
 /**
  * content/ 폴더의 마크다운 파일을 읽어 프로젝트 · 경험 데이터로 바꿉니다.
@@ -163,6 +163,26 @@ export function getExperiences(): Experience[] {
 
 export function getExperience(slug: string): Experience | undefined {
   return getExperiences().find((experience) => experience.slug === slug);
+}
+
+export function getActivities(): Activity[] {
+  return readCollection("activities", (read, slug, body) => ({
+    slug,
+    order: read.number("order", 999),
+    title: read.string("title"),
+    org: read.string("org"),
+    role: read.optionalString("role") ?? "",
+    period: read.string("period"),
+    summary: read.string("summary"),
+    keyStack: read.stringList("keyStack"),
+    links: read.links("links"),
+    stack: read.stack("stack"),
+    body,
+  }));
+}
+
+export function getActivity(slug: string): Activity | undefined {
+  return getActivities().find((activity) => activity.slug === slug);
 }
 
 export function getProfile(): Profile {
