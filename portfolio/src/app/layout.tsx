@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { getProfile } from "@/lib/content";
 import "./globals.css";
 
-const SITE_URL = "https://jeehwanhee.com";
+import { SITE_URL } from "@/lib/site";
 const profile = getProfile();
 const TITLE = `${profile.name} | ${profile.role}`;
 

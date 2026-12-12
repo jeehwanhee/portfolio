@@ -1,5 +1,6 @@
 import { EntryCard } from "@/components/EntryCard";
 import { HashCleaner } from "@/components/HashCleaner";
+import { PersonJsonLd } from "@/components/PersonJsonLd";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ScrollLink } from "@/components/ScrollLink";
 import { ExternalLink, Section, Tag } from "@/components/ui";
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <>
       <HashCleaner />
+      <PersonJsonLd profile={profile} />
       <Hero profile={profile} />
       <Section id="projects" eyebrow="Projects" title="만든 것들">
         <div className="grid gap-6 md:grid-cols-2">
