@@ -11,6 +11,7 @@ const TITLE = `${profile.name} | ${profile.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: { google: "vHApNzErbsg1U0Mq5LGIBKgB_7MD0YRMCtbAnwJ6Nb4" },
   title: { default: TITLE, template: `%s | ${profile.name}` },
   description: profile.intro,
   openGraph: {
