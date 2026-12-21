@@ -17,27 +17,24 @@ stack:
   Language: [Kotlin, Python]
   Framework: [Jetpack Compose]
   Database: [Firebase Firestore]
-  AI / ML: [XGBoost, m2cgen, Gemini API (gemini-2.5-flash-lite)]
-  Open API: [서울 열린데이터광장 (실시간 도시데이터 · 공원 · 도서관), 기상청 단기예보]
-  CI: [GitHub Actions]
+  AI / ML: [XGBoost, m2cgen, Gemini API]
+  Open API: [서울 열린데이터광장 (실시간 도시데이터, 공원, 도서관)]
+  AI Agent: [Claude Code]
 ---
 
 ## 개요
 
 사용자 상태에 맞춘 일상 퀘스트를 제안하고 회복 과정을 시각화해 자기 효능감을 쌓도록 돕는 앱입니다.
-팀원(리서치 · 데이터셋 · 디자인)과 둘이 진행했고, 저는 앱 개발과 AI 모델을 맡았습니다.
+팀원(리서치 · 데이터셋 · 디자인)과 둘이 진행했고, 저는 앱 개발을 맡았습니다.
 
 ![한걸음 메인 화면](/images/onestep/main-screen.jpg)
 
 ## 주요 기능
 
-- 자체 개발 XGBoost 모델로 고립도 측정 (설문 8문항 → 고립 점수)
-- 사용자 상태 · 날씨 · 위치에 맞춘 퀘스트 추천 (XGBoost + Gemini API)
-- 위치 기반 퀘스트 자동 매칭 (공원 · 공공도서관)
-- 경험치 · 티어 · 픽셀 동물 도감 보상 시스템
+- 자체 개발 XGBoost 모델로 고립도 측정 (간접 설문 8문항)
+- 경험치, 티어, 픽셀 동물 도감 보상 시스템
 - 회복도 그래프와 통계 대시보드 (활동 시작일, 연속 활동일, 최장 연속 기록 등)
 - 완료한 퀘스트 회고 기능
-- 재촉하지 않는 알림: 미접속 2 · 5 · 10 · 20 · 30일째에만 안부 알림, 다른 사용자와의 비교 없음
 - 퀘스트 포기 시 사유 선택 (퀘스트 개선용 통계로 수집)
 
 ## 아키텍처
