@@ -18,14 +18,14 @@ export default function Home() {
       <HashCleaner />
       <PersonJsonLd profile={profile} />
       <Hero profile={profile} />
-      <Section id="projects" eyebrow="Projects" title="만든 것들">
+      <Section id="projects" eyebrow="Projects" title="주요 프로젝트">
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
             <ProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>
       </Section>
-      <Section id="experience" eyebrow="Experience" title="경험">
+      <Section id="experience" eyebrow="Experience" title="경력">
         <div className="space-y-6">
           {experiences.map((experience) => (
             <EntryCard
@@ -62,7 +62,7 @@ export default function Home() {
           <SkillTable skills={profile.skills} />
         </Section>
       </div>
-      <Section id="contact" eyebrow="Contact" title="연락하기">
+      <Section id="contact" eyebrow="Contact">
         <Contact profile={profile} />
       </Section>
     </>

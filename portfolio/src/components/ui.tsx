@@ -3,14 +3,26 @@ import type { ReactNode } from "react";
 interface SectionProps {
   id?: string;
   eyebrow: string;
-  title: string;
+  title?: string;
   children: ReactNode;
 }
 
+const EYEBROW_CLASS = "text-sm font-semibold tracking-wide text-accent";
+
+// title 을 비우면 작은 영문 표시(eyebrow)가 섹션 제목(h2) 역할을 한다.
 export function Section({ id, eyebrow, title, children }: SectionProps) {
+  if (!title) {
+    return (
+      <section id={id} className="mx-auto max-w-5xl px-6 py-20">
+        <h2 className={EYEBROW_CLASS}>{eyebrow}</h2>
+        <div className="mt-6">{children}</div>
+      </section>
+    );
+  }
+
   return (
     <section id={id} className="mx-auto max-w-5xl px-6 py-20">
-      <p className="text-sm font-semibold tracking-wide text-accent">{eyebrow}</p>
+      <p className={EYEBROW_CLASS}>{eyebrow}</p>
       <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
       <div className="mt-10">{children}</div>
     </section>
